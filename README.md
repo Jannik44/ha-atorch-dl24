@@ -125,3 +125,7 @@ Useful flags: `-mac`, `-adapter hci1`, `-interval`, `-json`, `-debug`, `-state`.
 Protocol based on [syssi/esphome-atorch-dl24](https://github.com/syssi/esphome-atorch-dl24).
 
 More details (German): [atorch_dl24/DOCS.md](atorch_dl24/DOCS.md)
+
+## 📄 License
+
+[PolyForm Noncommercial 1.0.0](LICENSE) – free for private and other non-commercial use. Commercial use (e.g. selling it, or using it in a commercial product or service) requires my written permission – please [open an issue](https://github.com/Jannik44/ha-atorch-dl24/issues) to ask.
