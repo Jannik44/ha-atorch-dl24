@@ -1,0 +1,30 @@
+name: Atorch DL24
+version: "1.0.0"
+slug: atorch_dl24
+description: Liest Spannung, Strom, Leistung, Kapazität, Energie und Temperatur der elektronischen Last Atorch DL24 per Bluetooth aus
+url: https://github.com/Jannik44/ha-atorch-dl24
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+homeassistant_api: true
+host_dbus: true
+services:
+  - mqtt:want
+options:
+  loads: []
+  interval: 2
+  adapter: hci0
+schema:
+  loads:
+    - mac: match(^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$)
+      name: str?
+  interval: int(1,60)
+  adapter: str
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_user: str?
+  mqtt_password: password?
+  debug: bool?

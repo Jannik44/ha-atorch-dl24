@@ -1,0 +1,22 @@
+configuration:
+  loads:
+    name: Lasten
+    description: MAC-Adresse und optional Name je DL24. Leer lassen, um alle „DL24_BLE“ in Reichweite automatisch zu finden
+  interval:
+    name: Sendeintervall (s)
+    description: Wie oft die Werte an Home Assistant gesendet werden. Die DL24 misst jede Sekunde, der Energiezähler rechnet mit jedem Messwert
+  adapter:
+    name: Bluetooth-Adapter
+    description: BlueZ-Adapter des Hosts, normalerweise hci0
+  mqtt_host:
+    name: MQTT Host (optional)
+    description: Leer lassen, um den MQTT-Dienst von Home Assistant (Mosquitto) automatisch zu nutzen
+  mqtt_port:
+    name: MQTT Port (optional)
+  mqtt_user:
+    name: MQTT Benutzer (optional)
+  mqtt_password:
+    name: MQTT Passwort (optional)
+  debug:
+    name: Debug (optional)
+    description: Rohdaten der DL24 und gesendete Befehle ins Log schreiben (zur Fehlersuche)
