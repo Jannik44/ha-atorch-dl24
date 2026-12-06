@@ -4,7 +4,7 @@
 
 **Voltage, current, power, capacity, energy and temperature of your Atorch DL24 electronic load – via Bluetooth, right in Home Assistant.**
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.1-blue)
 ![Architectures](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-informational)
 ![Go](https://img.shields.io/badge/Go-1.23-00ADD8?logo=go&logoColor=white)
 ![Bluetooth LE](https://img.shields.io/badge/Bluetooth-LE-0082FC?logo=bluetooth&logoColor=white)
@@ -29,7 +29,7 @@ One device per load. `<name>` is `dl24` by default, or the configured name (e.g.
 | 🔋 | Energy since last reset *(device counter, 10 Wh steps)* | `sensor.atorch_<name>_energy` | Wh |
 | 📈 | Energy total *(counted by the add-on, never resets)* | `sensor.atorch_<name>_energy_total` | kWh |
 | 🌡️ | Temperature | `sensor.atorch_<name>_temperature` | °C |
-| ⏱️ | Runtime | `sensor.atorch_<name>_runtime` | s |
+| ⏱️ | Runtime | `sensor.atorch_<name>_runtime` | h |
 | 🟢 | Load active (`an` / `aus`) | `sensor.atorch_<name>_load` | |
 | 🔆 | Backlight *(diagnostic)* | `sensor.atorch_<name>_backlight` | s |
 | 🔄 | Reset energy / capacity / runtime / all | `button.atorch_<name>_reset_*` | |

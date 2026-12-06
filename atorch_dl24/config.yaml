@@ -1,5 +1,5 @@
 name: Atorch DL24
-version: "1.0.0"
+version: "1.0.1"
 slug: atorch_dl24
 description: Liest Spannung, Strom, Leistung, Kapazität, Energie und Temperatur der elektronischen Last Atorch DL24 per Bluetooth aus
 url: https://github.com/Jannik44/ha-atorch-dl24

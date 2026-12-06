@@ -29,7 +29,7 @@ var sensors = []sensorDef{
 	{"capacity", "Kapazität", "Ah", "", "total_increasing", "mdi:battery-arrow-down-outline", "", 2},
 	{"energy", "Energie", "Wh", "energy", "total_increasing", "", "", 0},
 	{"temperature", "Temperatur", "°C", "temperature", "measurement", "", "", 0},
-	{"runtime", "Laufzeit", "s", "duration", "measurement", "mdi:timer-outline", "", 0},
+	{"runtime", "Laufzeit", "h", "duration", "measurement", "mdi:timer-outline", "", 2},
 	{"load", "Last aktiv", "", "", "", "mdi:power", "", 0},
 	// vom Add-on berechnet
 	{"energy_total", "Energie gesamt", "kWh", "energy", "total_increasing", "mdi:counter", "", 3},
@@ -48,7 +48,7 @@ func flatState(v Values) map[string]any {
 	return map[string]any{
 		"voltage": v.Voltage, "current": v.Current, "power": v.Power,
 		"capacity": v.Capacity, "energy": v.Energy, "temperature": v.Temperature,
-		"runtime": v.Runtime, "load": onOff(v.Current > 0), "energy_total": v.EnergyTotal,
+		"runtime": round(float64(v.Runtime)/3600, 2), "load": onOff(v.Current > 0), "energy_total": v.EnergyTotal,
 		"backlight": v.Backlight,
 	}
 }

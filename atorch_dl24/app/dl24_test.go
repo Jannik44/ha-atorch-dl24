@@ -195,6 +195,9 @@ func TestDiscovery(t *testing.T) {
 	if deviceIDFromTopic("atorch_dl24/status") != "" {
 		t.Fatal("Status-Topic als Befehl erkannt")
 	}
+	if r := flatState(Values{Runtime: 4059})["runtime"]; r != 1.13 {
+		t.Fatalf("Laufzeit in Stunden: %v", r)
+	}
 	st := flatState(Values{Current: 5})
 	if st["load"] != "an" || flatState(Values{})["load"] != "aus" {
 		t.Fatal("Last aktiv")
