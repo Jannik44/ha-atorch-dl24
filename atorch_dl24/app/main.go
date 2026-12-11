@@ -110,7 +110,7 @@ func summary(v Values) string {
 
 func printValues(v Values) {
 	fmt.Printf("Spannung:     %.1f V\n", v.Voltage)
-	fmt.Printf("Strom:        %.3f A  (Last %s)\n", v.Current, onOff(v.Current > 0))
+	fmt.Printf("Strom:        %.3f A  (Last %s)\n", v.Current, onOff(loadActive(v)))
 	fmt.Printf("Leistung:     %.2f W\n", v.Power)
 	fmt.Printf("Kapazität:    %.2f Ah\n", v.Capacity)
 	fmt.Printf("Energie:      %.0f Wh\n", v.Energy)

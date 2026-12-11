@@ -14,7 +14,7 @@ Liest die elektronische Last **Atorch DL24** (Bluetooth-Name `DL24_BLE`) über d
 | `sensor.atorch_<name>_energy_total` – Energie gesamt (vom Add-on gezählt, siehe unten) | kWh |
 | `sensor.atorch_<name>_temperature` – Temperatur des Kühlkörpers | °C |
 | `sensor.atorch_<name>_runtime` – Laufzeit (siehe Eigenheiten) | h |
-| `sensor.atorch_<name>_load` – Last aktiv (`an`, sobald Strom fließt) | |
+| `sensor.atorch_<name>_load` – Last aktiv (`an` ab 50 mA, sonst `aus`) | |
 | `sensor.atorch_<name>_backlight` – Displaybeleuchtung (Diagnose) | s |
 | `button.atorch_<name>_reset_energy` – Energie zurücksetzen | |
 | `button.atorch_<name>_reset_capacity` – Kapazität zurücksetzen | |
@@ -100,6 +100,7 @@ Grundlage: [syssi/esphome-atorch-dl24](https://github.com/syssi/esphome-atorch-d
 
 - **Prüfsumme:** Manche DL24 senden immer dasselbe Prüfsummenbyte (bei der getesteten Last `0x23`). Das Add-on prüft sie deshalb nicht. Eine Abweichung steht einmal pro Start im Log.
 - **Laufzeit nur in vollen Stunden:** Die getestete DL24 meldet in den Minuten- und Sekundenfeldern immer 0. Die Laufzeit springt dann stündlich (0 h → 1 h → 2 h …). Bei Geräten, die Minuten und Sekunden senden, ist sie genauer (Anzeige auf 0,01 h).
+- **Strom im Leerlauf:** Auch bei ausgeschalteter Last meldet die DL24 ein paar Milliampere (beobachtet bis 32 mA). „Last aktiv“ wird deshalb erst ab 50 mA `an`; Entladungen mit weniger Strom gelten als `aus`. Der Sensor „Strom“ zeigt den Wert unverändert.
 - **Spannung:** nur 0,1 V Auflösung über Bluetooth, auch wenn das Display mehr Stellen zeigt.
 - **Energie:** 10-Wh-Schritte, für kurze Tests deshalb besser „Energie gesamt“ oder die Kapazität nehmen.
 - **`DL24_SPP`:** Die Last meldet sich zusätzlich als klassisches Bluetooth-Gerät. Das Add-on nutzt nur die BLE-Seite `DL24_BLE`.

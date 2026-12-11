@@ -199,8 +199,11 @@ func TestDiscovery(t *testing.T) {
 		t.Fatalf("Laufzeit in Stunden: %v", r)
 	}
 	st := flatState(Values{Current: 5})
-	if st["load"] != "an" || flatState(Values{})["load"] != "aus" {
-		t.Fatal("Last aktiv")
+	// 3 mA, 5 mA und 32 mA: Leerlaufrauschen der echten DL24 (Verlauf vom 08.–11.12.2026)
+	for current, want := range map[float64]string{0: "aus", 0.003: "aus", 0.005: "aus", 0.032: "aus", 0.05: "an", 0.184: "an", 5: "an"} {
+		if got := flatState(Values{Current: current})["load"]; got != want {
+			t.Errorf("Last aktiv bei %v A: %v, erwartet %s", current, got, want)
+		}
 	}
 	for _, s := range sensors {
 		if _, ok := st[s.Key]; !ok {

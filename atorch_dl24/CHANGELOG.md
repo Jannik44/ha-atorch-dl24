@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2
+- Fix: „Last aktiv“ sprang bei ausgeschalteter Last alle paar Sekunden zwischen `an` und `aus`. Ursache: Die Strommessung der DL24 rauscht im Leerlauf um einige Milliampere. „Last aktiv“ ist jetzt erst ab 50 mA `an`
+
 ## 1.0.1
 - „Laufzeit“ in Stunden statt Sekunden – bei mehrstündigen Kapazitätstests besser lesbar. Entitäts-ID bleibt, der bisherige Verlauf wird von Home Assistant umgerechnet
 

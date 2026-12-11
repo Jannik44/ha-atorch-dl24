@@ -43,12 +43,18 @@ func onOff(b bool) string {
 	return "aus"
 }
 
+// minLoadCurrent: Ab diesem Strom (A) gilt die Last als aktiv. Im Leerlauf rauscht die
+// Strommessung der DL24 (gemessen bis 32 mA), „größer als 0“ würde ständig umschalten.
+const minLoadCurrent = 0.05
+
+func loadActive(v Values) bool { return v.Current >= minLoadCurrent }
+
 // flatState liefert alle Werte als flaches JSON-Objekt (ein Schlüssel pro Sensor).
 func flatState(v Values) map[string]any {
 	return map[string]any{
 		"voltage": v.Voltage, "current": v.Current, "power": v.Power,
 		"capacity": v.Capacity, "energy": v.Energy, "temperature": v.Temperature,
-		"runtime": round(float64(v.Runtime)/3600, 2), "load": onOff(v.Current > 0), "energy_total": v.EnergyTotal,
+		"runtime": round(float64(v.Runtime)/3600, 2), "load": onOff(loadActive(v)), "energy_total": v.EnergyTotal,
 		"backlight": v.Backlight,
 	}
 }

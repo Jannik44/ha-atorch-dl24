@@ -4,7 +4,7 @@
 
 **Voltage, current, power, capacity, energy and temperature of your Atorch DL24 electronic load – via Bluetooth, right in Home Assistant.**
 
-![Version](https://img.shields.io/badge/version-1.0.1-blue)
+![Version](https://img.shields.io/badge/version-1.0.2-blue)
 ![Architectures](https://img.shields.io/badge/arch-aarch64%20%7C%20amd64-informational)
 ![Go](https://img.shields.io/badge/Go-1.23-00ADD8?logo=go&logoColor=white)
 ![Bluetooth LE](https://img.shields.io/badge/Bluetooth-LE-0082FC?logo=bluetooth&logoColor=white)
@@ -30,7 +30,7 @@ One device per load. `<name>` is `dl24` by default, or the configured name (e.g.
 | 📈 | Energy total *(counted by the add-on, never resets)* | `sensor.atorch_<name>_energy_total` | kWh |
 | 🌡️ | Temperature | `sensor.atorch_<name>_temperature` | °C |
 | ⏱️ | Runtime | `sensor.atorch_<name>_runtime` | h |
-| 🟢 | Load active (`an` / `aus`) | `sensor.atorch_<name>_load` | |
+| 🟢 | Load active (`an` from 50 mA, otherwise `aus`) | `sensor.atorch_<name>_load` | |
 | 🔆 | Backlight *(diagnostic)* | `sensor.atorch_<name>_backlight` | s |
 | 🔄 | Reset energy / capacity / runtime / all | `button.atorch_<name>_reset_*` | |
 | 🎛️ | Device keys + / − / Setup / OK *(disabled by default)* | `button.atorch_<name>_key_*` | |
@@ -100,6 +100,7 @@ If the load is switched off, its sensors become *unavailable* after 30 s and the
 | Checksum | Some DL24 always send the same checksum byte – the add-on doesn't enforce it |
 | Runtime | The tested DL24 only reports full hours (minutes and seconds are always 0) |
 | Voltage | Only 0.1 V resolution over Bluetooth |
+| Idle current | With the load off, the current reading jitters by a few mA (up to 32 mA seen) – "load active" ignores anything below 50 mA |
 | One connection | While the add-on is connected, the phone app can't connect – stop the add-on to use the app |
 
 ## 🩺 Troubleshooting
